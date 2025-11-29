@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gesture Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>Gesture Recognition</h1>
+      <p class="subtitle">Train and recognize gestures with ml5.js</p>
+    </header>
+
+    <main>
+      <div class="canvas-container" id="canvas-container">
+        <!-- p5 canvas will be injected here -->
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="label-select">Current Gesture Label</label>
+          <select id="label-select">
+            <option value="circle">0: Circle</option>
+            <option value="vertical">1: Vertical Bar</option>
+            <option value="horizontal">2: Horizontal Bar</option>
+            <option value="infinity">3: Infinity</option>
+            <option value="other">4: Other</option>
+          </select>
+        </div>
+
+        <div class="status-panel">
+          <div class="status-item">
+            <span class="label">Status:</span>
+            <span id="status-text" class="value">Ready</span>
+          </div>
+          <div class="status-item">
+            <span class="label">Data Count:</span>
+            <span id="data-count" class="value">0</span>
+          </div>
+          <div class="status-item">
+            <span class="label">Result:</span>
+            <span id="result-text" class="value highlight">--</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="train-btn" class="btn primary">Train Model</button>
+          <button id="save-btn" class="btn secondary">Save Model</button>
+        </div>
+
+        <div class="instructions">
+          <p><strong>How to use:</strong></p>
+          <ul>
+            <li>Select a label from the dropdown.</li>
+            <li><strong>Click and Drag</strong> on the canvas to draw the gesture.</li>
+            <li>Release mouse to finish recording one sample.</li>
+            <li>Repeat for all classes.</li>
+            <li>Click <strong>Train Model</strong>.</li>
+            <li>After training, draw to test!</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
